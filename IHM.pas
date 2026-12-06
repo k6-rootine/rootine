@@ -261,7 +261,9 @@ const
     BORDER_TREE_VERTICAL = 80; //< Colonne de la ligne qui sépare l'arbre (à gauche) du panneau à droite 
     BORDER_CLOCK_HORIZONTAL = 13; //< Ligne qui sépare l'horloge des informations de la session
     BORDER_STATS_HORIZONTAL = 20; //< Ligne qui sépare les informations de la session des instructions 
-    LOGO_X = 30; //< Colonne du coin supérieur gauche du logo 
+    LOGO_WIDTH  = 77;
+    LOGO_HEIGHT = 9;
+    LOGO_X      = (BORDER_WIDTH - LOGO_WIDTH) div 2; //< Colonne du coin supérieur gauche du logo 
     LOGO_Y = 5; //< Ligne du coin supérieur gauche du logo 
     HEADING_ROW = 16; //< Ligne du titre centré, sous le logo
     CONTENT_ROW = 18; //< Première ligne du contenu d'un écran, sous le titre 

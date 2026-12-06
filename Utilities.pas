@@ -158,19 +158,66 @@ begin
 end;
 
 procedure RootineLogo(X, Y: LongInt);
-begin 
+begin
     enterArea(X, Y, BORDER_WIDTH - 1, Y + 10);
 
-    writeln('########                         ##     ##');
-    writeln('##     ##                        ##     ##');
-    writeln('##     ##                        ##');
-    writeln('##     ##   ######    ######   ######   ##  ## #####   ######');
-    writeln('########   ##    ##  ##    ##    ##     ##  ###    ## ##    ##');
-    writeln('##   ##    ##    ##  ##    ##    ##     ##  ##     ## ########');
-    writeln('##    ##   ##    ##  ##    ##    ##     ##  ##     ## ##');
-    writeln('##     ##  ##    ##  ##    ##    ##  ## ##  ##     ## ##     ##');
-    writeln('##      ##  ######    ######      ####  ##  ##     ##  ######');
+    { Ligne 1 }
+    write('      '); TextColor(LightGreen); write('. * '); TextColor(Green); write('# ');
+    TextColor(LightGreen); write('* .                                                    ');
+    TextColor(Green); write('/'); TextColor(LightGreen); write('^'); TextColor(Green); writeln('\');
 
+    { Ligne 2 }
+    write('    '); TextColor(Green); write('* # '); TextColor(LightGreen); write('@ ');
+    TextColor(Green); write('# '); TextColor(LightGreen); write('@ '); TextColor(Green); write('# *      ');
+    TextColor(White); write('______            _   '); TextColor(LightGreen); write('__                   ');
+    TextColor(Green); write('/'); TextColor(LightGreen); write('^ ^'); TextColor(Green); writeln('\');
+
+    { Ligne 3 }
+    write('   '); TextColor(Green); write('# '); TextColor(LightGreen); write('@ ');
+    TextColor(Green); write('* # '); TextColor(LightGreen); write('@ '); TextColor(Green); write('* ');
+    TextColor(LightGreen); write('@ '); TextColor(Green); write('#     ');
+    TextColor(White); write('| ___ \          | | '); TextColor(LightGreen); write('(_/                  ');
+    TextColor(Green); write('/'); TextColor(LightGreen); write('^'); TextColor(Green); write('/');
+    TextColor(Brown); write('|'); TextColor(Green); write('\'); TextColor(LightGreen); write('^');
+    TextColor(Green); writeln('\');
+
+    { Ligne 4 }
+    write('  '); TextColor(Green); write('* # '); TextColor(LightGreen); write('@ ');
+    TextColor(Green); write('# * # '); TextColor(LightGreen); write('@ '); TextColor(Green); write('# *    ');
+    TextColor(White); write('| |_/ /___   ___ | |_ _ _ __   ___       '); TextColor(Green); write('_/^ ');
+    TextColor(Brown); write('| '); TextColor(Green); writeln('^\_');
+
+    { Ligne 5 }
+    write('   '); TextColor(Green); write('* # *'); TextColor(Brown); write('\ | /');
+    TextColor(Green); write('* # *     ');
+    TextColor(White); write('|    // _ \ / _ \| __| | ''_ \ / _ \       '); TextColor(Green); write('/');
+    TextColor(LightGreen); write('^'); TextColor(Green); write('/'); TextColor(Brown); write('|');
+    TextColor(Green); write('\'); TextColor(LightGreen); write('^'); TextColor(Green); writeln('\');
+
+    { Ligne 6 }
+    write('     '); TextColor(Green); write('` - '); TextColor(Brown); write('\|/ ');
+    TextColor(Green); write('- ''       ');
+    TextColor(White); write('| |\ \ (_) | (_) | |_| | | | |  __/     '); TextColor(Green); write('_/');
+    TextColor(LightGreen); write('^'); TextColor(Green); write('/'); TextColor(LightGreen); write('^');
+    TextColor(Brown); write('|'); TextColor(LightGreen); write('^'); TextColor(Green); write('\');
+    TextColor(LightGreen); write('^'); TextColor(Green); writeln('\_');
+
+    { Ligne 7 }
+    write('         '); TextColor(Brown); write('| |           ');
+    TextColor(White); write('\_| \_\___/ \___/ \__|_|_| |_|\___|    '); TextColor(Green); write('/^/^/^');
+    TextColor(Brown); write('|'); TextColor(Green); writeln('^\^\^\');
+
+    { Ligne 8 }
+    write('       '); TextColor(Brown); write('_/   \_        ');
+    TextColor(Green); write('~^~._.~^~._.~^~._.~^~._.~^~._.~^~._.~       ');
+    TextColor(Brown); writeln('_| |_');
+
+    { Ligne 9 }
+    write('    '); TextColor(Brown); write('_/  / | \  \_       ');
+    TextColor(DarkGray); write('\___/ \_____/ \___/ \_____/ \___/      ');
+    TextColor(Brown); writeln('_/ / | \ \_');
+
+    TextColor(White);
     leaveArea();
 end;
 
