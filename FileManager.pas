@@ -1,5 +1,5 @@
 ﻿{ 
-    Cette unité gère la lecture et l'écriture des fichiers de sauvegarde des utilisateurs et des arbres.
+    Cette unite gere la lecture et l'ecriture des fichiers de sauvegarde des utilisateurs et des arbres.
 }
 unit FileManager;
 
@@ -8,62 +8,62 @@ interface
 uses UserData, TreeData, SysUtils;
 
 const
-    PATH_DATA = 'data/'; //< Chemin vers le dossier contenant les données.
+    PATH_DATA = 'data/'; //< Chemin vers le dossier contenant les donnees.
     PATH_USER = 'data/users/'; //< Chemin vers le dossier contenant les fichiers de sauvegarde des utilisateurs.
     PATH_TREE = 'data/trees/'; //< Chemin vers le dossier contenant les fichiers de sauvegarde des arbres.
     FILE_EXT_USER = '.user'; //< Extension des fichiers de sauvegarde des utilisateurs.
     FILE_EXT_TREE = '.dat'; //< Extension des fichiers de sauvegarde des arbres.
     
 {   
-    @abstract(Vérifie si un utilisateur existe)
-    Elle cherche un fichier nommé @code(username.user) dans le dossier @code(PATH_USER).
-    @param(username Le nom d'utilisateur à vérifier.)
-    @returns(Un booléen indiquant si l'utilisateur existe.)
+    @abstract(Verifie si un utilisateur existe)
+    Elle cherche un fichier nomme @code(username.user) dans le dossier @code(PATH_USER).
+    @param(username Le nom d'utilisateur a verifier.)
+    @returns(Un booleen indiquant si l'utilisateur existe.)
 }
 function userExists(username: string): Boolean;
 
 {   
     @abstract(Enregistre un utilisateur dans un fichier.
-    Créé/actualise @code(username.user) et remplace l'ancienne sauvegarde. Le pseudo doit être un nom de fichier valide, sans chemin.)
+    Cree/actualise @code(username.user) et remplace l'ancienne sauvegarde. Le pseudo doit etre un nom de fichier valide, sans chemin.)
 }
 procedure saveUser(user: TUser);
 
 {   
     @abstract(Charge un utilisateur depuis son fichier)
-    Le pseudo doit être un nom de fichier valide, sans chemin. Retourne un @code(TUser) vide si l'utilisateur n'existe pas.
-    @param(username Le nom d'utilisateur à charger.)
-    @returns(Un @code(TUser) actualisé.)
+    Le pseudo doit etre un nom de fichier valide, sans chemin. Retourne un @code(TUser) vide si l'utilisateur n'existe pas.
+    @param(username Le nom d'utilisateur a charger.)
+    @returns(Un @code(TUser) actualise.)
 }
 function loadUser(username: string): TUser;
 
 
 {   
-    @abstract(Vérifie si une espèce d'arbre existe)
-    Elle cherche un fichier nommé @code(speciesName.dat) dans le dossier @code(PATH_TREE).
-    @param(speciesName Le nom de l'espèce à vérifier.)
-    @returns(Un booléen indiquant si l'espèce existe.)
+    @abstract(Verifie si une espece d'arbre existe)
+    Elle cherche un fichier nomme @code(speciesName.dat) dans le dossier @code(PATH_TREE).
+    @param(speciesName Le nom de l'espece a verifier.)
+    @returns(Un booleen indiquant si l'espece existe.)
 }
 function treeExists(speciesName: string): Boolean;
 
 {   
-    @abstract(Charge une espèce d'arbre depuis son fichier)
-    Le nom de l'espèce doit être un nom de fichier valide, sans chemin. Retourne un @code(TTree) vide si l'espèce n'existe pas.
-    @param(speciesName Le nom de l'espèce à charger.)
-    @returns(Un @code(TTree) actualisé.)
+    @abstract(Charge une espece d'arbre depuis son fichier)
+    Le nom de l'espece doit etre un nom de fichier valide, sans chemin. Retourne un @code(TTree) vide si l'espece n'existe pas.
+    @param(speciesName Le nom de l'espece a charger.)
+    @returns(Un @code(TTree) actualise.)
 }
 function loadTree(speciesName: string): TTree;
 
 { 
-    @abstract(Récupère la liste des espèces d'arbres disponibles)
-    Lis le fichier @code(species.dat) contenant la liste des espèces d'arbres disponibles et retourne un tableau de type @code(TStringArray). 
-    @returns(Un @code(TStringArray) contenant les noms des espèces d'arbres disponibles, au maximum @code(MAX_SPECIES).)
+    @abstract(Recupere la liste des especes d'arbres disponibles)
+    Lis le fichier @code(species.dat) contenant la liste des especes d'arbres disponibles et retourne un tableau de type @code(TStringArray). 
+    @returns(Un @code(TStringArray) contenant les noms des especes d'arbres disponibles, au maximum @code(MAX_SPECIES).)
 }
 function getAvailableSpecies(): TStringArray;
 
 { 
 
-    @abstract(Compte les espèces présentes dans la liste)
-    @returns(Un entier représentant le nombre d'espèces présentes dans la liste.)
+    @abstract(Compte les especes presentes dans la liste)
+    @returns(Un entier representant le nombre d'especes presentes dans la liste.)
 
 }
 function getNbAvailableSpecies(availableSpecies: TStringArray): LongInt;
