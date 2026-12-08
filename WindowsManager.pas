@@ -1,6 +1,6 @@
 {
-Cette unite fixe la taille de la fenetre du terminal au demarrage. @br
-Sous Windows, elle fixe et verrouille la taille de la fenetre. @br 
+Cette unité fixe la taille de la fenêtre du terminal au démarrage. @br
+Sous Windows, elle fixe et verrouille la taille de la fenêtre. @br 
 Sous Linux, elle demande seulement au terminal de se redimensionner.
 }
 unit WindowsManager;
@@ -8,9 +8,9 @@ unit WindowsManager;
 interface
 
 {
-    @abstract(Fixe la taille de la fenetre du terminal)
-    @param width La largeur de la fenetre, en nombre de colonnes
-    @param height La hauteur de la fenetre, en nombre de lignes
+    @abstract(Fixe la taille de la fenêtre du terminal)
+    @param width La largeur de la fenêtre, en nombre de colonnes
+    @param height La hauteur de la fenêtre, en nombre de lignes
 }
 procedure lockConsoleWindow(width, height: LongInt);
 

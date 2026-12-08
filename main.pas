@@ -160,7 +160,7 @@ begin
     end
     else if sessionAction = QUIT_SESSION then
     begin
-        { if in focus, the user needs to confirm. if not, the session ends without any inteference }
+        { if in focus, the user needs to confirm. if not, the session ends without any interference }
         if getCurrentPhase(cycle) <> FOCUS then
             finishCycle(cycle)
         else

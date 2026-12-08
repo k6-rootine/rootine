@@ -1,5 +1,5 @@
 {
-    Cette unite regroupe les procedures et fonctions utilitaires du programme.
+    Cette unité regroupe les procédures et fonctions utilitaires du programme.
 }
 unit Utilities;
 
@@ -9,127 +9,127 @@ uses crt, SysUtils;
 
 {
     @abstract(Dessine le logo Rootine)
-    @param X La colonne du coin superieur gauche du logo
-    @param Y La ligne du coin superieur gauche du logo
+    @param X La colonne du coin supérieur gauche du logo
+    @param Y La ligne du coin supérieur gauche du logo
 }
 procedure RootineLogo(X, Y: LongInt);
 
 {
-    @abstract(Ecrit un symbole de l'horloge en grand)
-    @param number Le chiffre a ecrire, de 0 a 9, ou -1 pour les deux points
+    @abstract(Écrit un symbole de l'horloge en grand)
+    @param number Le chiffre à écrire, de 0 à 9, ou -1 pour les deux points
 }
 procedure displayClockNumber(number: LongInt);
 
 {
-    @abstract(Verifie qu'un nom d'utilisateur est valide)
-    @param username Le nom d'utilisateur a verifier
+    @abstract(Vérifie qu'un nom d'utilisateur est valide)
+    @param username Le nom d'utilisateur à vérifier
     @returns(Vrai si le nom d'utilisateur est valide)
 }
 function isValidUsername(username: String): Boolean;
 
 {
-    @abstract(Verifie qu'un prenom est valide)
-    @param fullname le prenom a verifier
-    @returns(Vrai si le prenom est valide)
+    @abstract(Vérifie qu'un prénom est valide)
+    @param fullname Le prénom à vérifier
+    @returns(Vrai si le prénom est valide)
 }
 function isValidName(fullname: String): Boolean;
 
 {
-    @abstract(Calcule la phase de croissance d'un arbre selon te temps ecoule)
-    Les phases 1 a nbPhases - 1 se succedent a intervalles reguliers (croissance lineaire) pendant la session, sauf pendant ses 5 dernieres secondes. La derniere phase (nbPhases) n'est affichee que pendant ces 5 dernieres secondes, jusqu'a la fin de la session.
+    @abstract(Calcule la phase de croissance d'un arbre selon le temps écoulé)
+    Les phases 1 à nbPhases - 1 se succèdent à intervalles réguliers (croissance linéaire) pendant la session, sauf pendant ses 5 dernières secondes. La dernière phase (nbPhases) n'est affichée que pendant ces 5 dernières secondes, jusqu'à la fin de la session.
     @param nbPhases Le nombre de phases de l'arbre
-    @param elapsed Le temps ecoule de la session, en secondes
-    @param duration La duree totale de la session, en secondes
-    @returns(Le numero de la phase a afficher, de 1 a nbPhases, ou 0 si nbPhases n'est pas strictement positif)
+    @param elapsed Le temps écoulé de la session, en secondes
+    @param duration La durée totale de la session, en secondes
+    @returns(Le numéro de la phase à afficher, de 1 à nbPhases, ou 0 si nbPhases n'est pas strictement positif)
 }
 function computeGrowthPhase(nbPhases, elapsed, duration: LongInt): LongInt;
 
 {
-    @abstract(Ecrit un texte sur plusieurs lignes sans couper les mots)
-    @param text Le texte a ecrire
-    @param width La largeur de la zone d'ecriture, en nombre de colonnes
+    @abstract(Écrit un texte sur plusieurs lignes sans couper les mots)
+    @param text Le texte à écrire
+    @param width La largeur de la zone d'écriture, en nombre de colonnes
 }
 procedure writeWrapped(text: String; width: LongInt);
 
 {
-    @abstract(Attend une touche, avec une limite de temps eventuelle)
+    @abstract(Attend une touche, avec une limite de temps éventuelle)
     @param deadline La fin de l'attente, en millisecondes, ou 0 s'il n'y a pas de limite de temps
-    @param countdownRow La ligne de la fenetre courante ou le temps restant est affiche
-    @param key La touche pressee
-    @returns(Vrai si une touche a ete pressee. Faux si le temps est ecoule)
+    @param countdownRow La ligne de la fenêtre courante où le temps restant est affiché
+    @param key La touche pressée
+    @returns(Vrai si une touche a été pressée. Faux si le temps est écoulé)
 }
 function waitKeyUntil(deadline: Int64; countdownRow: LongInt; var key: Char): Boolean;
 
 {
-    @abstract(Comme waitKeyUntil, mais garde le second code des touches speciales)
+    @abstract(Comme waitKeyUntil, mais garde le second code des touches spéciales)
     @param deadline La fin de l'attente, en millisecondes, ou 0 s'il n'y a pas de limite de temps
-    @param countdownRow La ligne de la fenetre courante ou le temps restant est affiche
-    @param key La touche pressee, ou KEY_SPECIAL si c'est une touche speciale
-    @param code Le second code d'une touche speciale (#75 fleche gauche, #77 fleche droite), sinon #0
-    @returns(Vrai si une touche a ete pressee. Faux si le temps est ecoule)
+    @param countdownRow La ligne de la fenêtre courante où le temps restant est affiché
+    @param key La touche pressée, ou KEY_SPECIAL si c'est une touche spéciale
+    @param code Le second code d'une touche spéciale (#75 flèche gauche, #77 flèche droite), sinon #0
+    @returns(Vrai si une touche a été pressée. Faux si le temps est écoulé)
 }
 function waitKeyCodeUntil(deadline: Int64; countdownRow: LongInt; var key, code: Char): Boolean;
 
 {
-    @abstract(Lit un nombre entier compris dans un intervalle, avec une limite de temps eventuelle)
-    @param prompt Le message affiche devant la saisie
-    @param minValue La plus petite valeur acceptee
-    @param maxValue La plus grande valeur acceptee
+    @abstract(Lit un nombre entier compris dans un intervalle, avec une limite de temps éventuelle)
+    @param prompt Le message affiché devant la saisie
+    @param minValue La plus petite valeur acceptée
+    @param maxValue La plus grande valeur acceptée
     @param deadline La fin de la saisie, en millisecondes, ou 0 s'il n'y a pas de limite de temps
-    @param countdownRow La ligne de la fenetre courante ou le temps restant est affiche
-    @param timedOut Vrai si la saise s'est arretee parce que le temps est ecoule
-    @returns(Le nombre saisi. Si le temps est ecoule, la valeur renvoyee n'est pas significative)
+    @param countdownRow La ligne de la fenêtre courante où le temps restant est affiché
+    @param timedOut Vrai si la saisie s'est arrêtée parce que le temps est écoulé
+    @returns(Le nombre saisi. Si le temps est écoulé, la valeur renvoyée n'est pas significative)
 }
 function readIntegerUntil(prompt: String; minValue, maxValue: LongInt; deadline: Int64; countdownRow: LongInt; var timedOut: Boolean): LongInt;
 
 {
     @abstract(Lit un nombre entier compris dans un intervalle, sans limite de temps)
-    @param prompt Le message affiche devant la saisie
-    @param minValue La plus petite valeur acceptee
-    @param maxValue La plus grande valeur acceptee
+    @param prompt Le message affiché devant la saisie
+    @param minValue La plus petite valeur acceptée
+    @param maxValue La plus grande valeur acceptée
     @returns(Le nombre saisi)
 }
 function readInteger(prompt: String; minValue, maxValue: LongInt): LongInt;
 
 {
-    @abstract(Restreint l'affichage a une zone rectangulaire du cadre)
-    Les coordonnees sont celles du cadre : (1, 1) est son coin superieur gauche. Les coins donnes font partie de la zone. Le curseur est place en haut a gauche de la zone.
-    Chaque appel doit etre suivi d'un appel a leaveArea quand on a fini d'ecrire dans la zone.
-    @param x1 La colonne du coin superieur gauche de la zone
-    @param y1 La ligne du coin superieur gauche de la zone
-    @param x2 La colonne du coin inferieur droit de la zone
-    @param y2 La ligne du coin inferieur droit de la zone
+    @abstract(Restreint l'affichage à une zone rectangulaire du cadre)
+    Les coordonnées sont celles du cadre : (1, 1) est son coin supérieur gauche. Les coins donnés font partie de la zone. Le curseur est placé en haut à gauche de la zone.
+    Chaque appel doit être suivi d'un appel à leaveArea quand on a fini d'écrire dans la zone.
+    @param x1 La colonne du coin supérieur gauche de la zone
+    @param y1 La ligne du coin supérieur gauche de la zone
+    @param x2 La colonne du coin inférieur droit de la zone
+    @param y2 La ligne du coin inférieur droit de la zone
 }
 procedure enterArea(x1, y1, x2, y2: LongInt);
 
 {
     @abstract(Remet l'affichage sur tout le cadre)
-    Annule enterArea : les coordonnees sont de nouveau celles du cadre entier.
+    Annule enterArea : les coordonnées sont de nouveau celles du cadre entier.
 }
 procedure leaveArea();
 
 {
     @abstract(Donne l'instant actuel en millisecondes)
-    Le nombre est celui de GetTickCount64. Il ne sert qu'a mesurer des durees en faisant la difference de deux appels.
-    @returns(Le nombre de millisecondes ecoulees depuis le demarrage de Windows)
+    Le nombre est celui de GetTickCount64. Il ne sert qu'à mesurer des durées en faisant la différence de deux appels.
+    @returns(Le nombre de millisecondes écoulées depuis le démarrage de Windows)
 }
 function currentTick(): Int64;
 
 {
-    @abstract(Calcule l'instant d'une echeance situee dans un certain nombre de secondes)
-    @param seconds Le nombre de secondes avant l'echeance
-    @returns(L'instant de l'echeance, en millisecondes)
+    @abstract(Calcule l'instant d'une échéance située dans un certain nombre de secondes)
+    @param seconds Le nombre de secondes avant l'échéance
+    @returns(L'instant de l'échéance, en millisecondes)
 }
 function deadlineIn(seconds: LongInt): Int64;
 
 const
-    KEY_SPECIAL = #0; //< Premier code d'une touche speciale (fleches, F1...), suivi d'un second code 
-    KEY_BACKSPACE = #8; //< Touche Retour arriere 
-    KEY_ENTER = #13; //< Touche Entree 
-    BORDER_WIDTH = 121; //< Nombre de colonnes de l'ecran, cadre compris 
-    BORDER_HEIGHT = 35; //< Nombre de lignes de l'ecran, cadre compris 
-    SCREEN_MARGIN_X = 4; //< Distance, en colonnes, entre les bords gauche et droit du terminal verrouille et le cadre
-    SCREEN_MARGIN_Y = 2; //< Distance, en lignes, entre les bords haut et bas du terminal verrouille et le cadre
+    KEY_SPECIAL = #0; //< Premier code d'une touche spéciale (flèches, F1...), suivi d'un second code 
+    KEY_BACKSPACE = #8; //< Touche Retour arrière 
+    KEY_ENTER = #13; //< Touche Entrée 
+    BORDER_WIDTH = 121; //< Nombre de colonnes de l'écran, cadre compris 
+    BORDER_HEIGHT = 35; //< Nombre de lignes de l'écran, cadre compris 
+    SCREEN_MARGIN_X = 4; //< Distance, en colonnes, entre les bords gauche et droit du terminal verrouillé et le cadre
+    SCREEN_MARGIN_Y = 2; //< Distance, en lignes, entre les bords haut et bas du terminal verrouillé et le cadre
 
 implementation
 const 

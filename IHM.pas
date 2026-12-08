@@ -1,10 +1,10 @@
 {
-Cette unite gere toute l'interface avec l'utilisateur : l'affichage des ecrans dans le terminal et la lecture au clavier. @br
-Les procedures sont regroupees par prefixe : @br
-    + display : dessine un ecran complet puis (generalement) attend la reponse de l'utilisateur @br
-    + render : redessine uniquement une zone de l'ecran de session, sans attendre @br
+Cette unité gère toute l'interface avec l'utilisateur : l'affichage des écrans dans le terminal et la lecture au clavier. @br
+Les procédures sont regroupées par préfixe : @br
+    + display : dessine un écran complet puis (généralement) attend la réponse de l'utilisateur @br
+    + render : redessine uniquement une zone de l'écran de session, sans attendre @br
     + poll : lit le clavier sans attendre @br
-Tous les ecrans sont dessines dans une fenetre du terminal de 121 x 35, entouree d'un cadre. Le texte est blanc par defaut. @br
+Tous les écrans sont dessinés dans une fenêtre du terminal de 121 x 35, entourée d'un cadre. Le texte est blanc par défaut. @br
 }
 unit IHM;
 
@@ -13,11 +13,11 @@ uses
     UserData, TreeData, CycleData, FileManager, crt, SysUtils, Utilities;
 
 type
-    { Le choix de l'utilisateur dans le menu de demarrage. }
+    { Le choix de l'utilisateur dans le menu de démarrage. }
     TStartChoice = (
         { Importer un profil existant. }
         IMPORT, 
-        { Creer un nouveau profil. }
+        { Créer un nouveau profil. }
         REGISTER, 
         { Quitter le programme. }
         QUIT_START, 
@@ -28,29 +28,29 @@ type
     TMainMenuChoice = (
         { Voir le profil et les statistiques. }
         VIEW_PROFILE, 
-        { Voir la foret. }
+        { Voir la forêt. }
         VIEW_FOREST, 
-        { Se deconnecter et revenir au menu de demarrage. }
+        { Se déconnecter et revenir au menu de démarrage. }
         LOGOUT, 
-        { Demarrer une session de travail. }
+        { Démarrer une session de travail. }
         START, 
         { Quitter le programme. }
         QUIT_MAINMENU, 
         { Aucun choix. }
         NONE_MAINMENU);
 
-    { Le choix de l'utilisateur apres avoir selectionne une espece d'arbre }    
+    { Le choix de l'utilisateur après avoir sélectionné une espèce d'arbre }    
     TTreeChoice = (
         { Utiliser cet arbre. }
         CONFIRM_TREE, 
-        { Voir un apercu de l'arbre entierement pousse. }
+        { Voir un aperçu de l'arbre entièrement poussé. }
         PREVIEW_TREE, 
-        { Revenir a la liste des especes ou revenir a l'ecran de session quand le temps de la pause est ecoule. }
+        { Revenir à la liste des espèces ou revenir à l'écran de session quand le temps de la pause est écoulé. }
         CANCEL_TREE, 
         { Aucun choix. }
         NONE_TREECHOICE);
 
-    { Une action de l'utilisateur sur l'ecran de session }
+    { Une action de l'utilisateur sur l'écran de session }
     TSessionAction = (
         { Mettre en pause ou reprendre le minuteur. }
         TOGGLE_PAUSE, 
@@ -58,22 +58,22 @@ type
         QUIT_SESSION, 
         { Changer d'arbre (uniquement pendant une pause). }
         CHANGE_TREE, 
-        { Passer a la session suivante (uniquement pendant une pause). }
+        { Passer à la session suivante (uniquement pendant une pause). }
         SKIP_PHASE, 
         { Aucune action. }
         NONE_SESSIONACTION);
 
-    { La reponse de l'utilisateur a la confirmation pour quitter la session. }    
+    { La réponse de l'utilisateur à la confirmation pour quitter la session. }    
     TQuitAnswer = (
         { Quitter. L'arbre en cours meurt. }
         QUIT_YES, 
         { Continuer la session. }
         QUIT_NO, 
-        { Pas encore de reponse. }
+        { Pas encore de réponse. }
         QUIT_PENDING);
 
 { 
-    @abstract(Affiche le menu de demarrage)
+    @abstract(Affiche le menu de démarrage)
     @param choice Le choix de l'utilisateur
 }
 procedure displayStartMenu(var choice: TStartChoice);
@@ -81,28 +81,28 @@ procedure displayStartMenu(var choice: TStartChoice);
 {
     @abstract(Affiche le menu principal)
     @param choice Le choix de l'utilisateur
-    @param user L'utilisateur connecte
+    @param user L'utilisateur connecté
 }
 procedure displayMainMenu(var choice: TMainMenuChoice; user: TUser);
 
 {
     @abstract(Demande le nom d'utilisateur pour importer le profil)
     Le nom saisi est converti automatiquement en minuscules. 
-    Si l'utilisateur n'existe pas, un message d'erreur s'affiche et le nom est redemande, 
-        jusqu'a ce qu'il existe ou qu'une entree vide soit validee.
-    @param username Le nom d'utilisateur d'un compte existant, ou une chaine vide si l'utilisateur a annule
+    Si l'utilisateur n'existe pas, un message d'erreur s'affiche et le nom est redemandé, 
+        jusqu'à ce qu'il existe ou qu'une entrée vide soit validée.
+    @param username Le nom d'utilisateur d'un compte existant, ou une chaîne vide si l'utilisateur a annulé
 }
 procedure displayLogin(var username: String);
 
 {
     @abstract(Demande les informations d'un nouveau compte)
-    Il y a des conditions imposees sur les informations. @br
-    Si l'utilisateur ne les suit pas, des messages d'erreurs s'affichent et 
-        l'information est redemandee, jusqu'a ce que les entrees soient validees. @br
+    Il y a des conditions imposées sur les informations. @br
+    Si l'utilisateur ne les suit pas, des messages d'erreur s'affichent et 
+        l'information est redemandée, jusqu'à ce que les entrées soient validées. @br
     Le nom d'utilisateur est converti automatiquement en minuscules. 
-    @param firstname Le prenom saisi, peut etre vide
-    @param username Le nom d'utilisateur saisi. Si vide, l'inscription est annulee
-    @param description La description saisie, peut etre vide
+    @param firstname Le prénom saisi, peut être vide
+    @param username Le nom d'utilisateur saisi. Si vide, l'inscription est annulée
+    @param description La description saisie, peut être vide
 }
 procedure displayRegister(var firstname, username, description: String);
 
@@ -113,94 +113,94 @@ procedure displayRegister(var firstname, username, description: String);
 procedure displayProfile(user: TUser);
 
 {
-    @abstract(Affiche la foret de l'utilisateur)
-    @param forst La foret de l'utilisateur
-    @param idx Le numero de l'espece choisie dans la foret
+    @abstract(Affiche la forêt de l'utilisateur)
+    @param forest La forêt de l'utilisateur
+    @param idx Le numéro de l'espèce choisie dans la forêt
 }
 procedure displayForestOverview(forest: TForest; var idx: LongInt);
 
 {
-    @abstract(Affiche un arbre entierement pousse avec son nom et sa description)
-    @param tree L'arbre a afficher
+    @abstract(Affiche un arbre entièrement poussé avec son nom et sa description)
+    @param tree L'arbre à afficher
     @param deadline La fin de la pause, en ms, ou 0 s'il n'y a pas de limite de temps
-    @param timedOut Vrai si l'attente s'est arretee parce que le temps est ecoule. Faux si une touche a ete pressee.
+    @param timedOut Vrai si l'attente s'est arrêtée parce que le temps est écoulé. Faux si une touche a été pressée.
 }
 procedure displayTreeFull(tree: TTree; deadline: Int64; var timedOut: Boolean);
 
 {
     @abstract(Affiche le choix du mode de cycle)
-    @param mode Le mode choisi, ou NONE_MODE si l'utilisateur revient en arriere
+    @param mode Le mode choisi, ou NONE_MODE si l'utilisateur revient en arrière
 }
 procedure displayCycleModeMenu(var mode: TMode);
 
 {
-    @abstract(Demande les parametres d'un cycle personnalise puis les fait confirmer)
-    @param focusDuration La duree d'une session de concentration, en minutes
-    @param shortBreakDuration La duree d'une pause courte, en minutes
-    @param longBreakDuration La duree d'une pause longue, en minutes
+    @abstract(Demande les paramètres d'un cycle personnalisé puis les fait confirmer)
+    @param focusDuration La durée d'une session de concentration, en minutes
+    @param shortBreakDuration La durée d'une pause courte, en minutes
+    @param longBreakDuration La durée d'une pause longue, en minutes
     @param nbSessionsBeforeLongBreak Le nombre de sessions de concentration avant une pause longue
-    @param confirmed Vrai si l'utilisateur a confirme. Faux s'il a annule et les valeurs renvoyees ne doivent alors pas etre utilisees
+    @param confirmed Vrai si l'utilisateur a confirmé. Faux s'il a annulé et les valeurs renvoyées ne doivent alors pas être utilisées
 }
 procedure displayCustomConfiguration(var focusDuration, shortBreakDuration, longBreakDuration, nbSessionsBeforeLongBreak: LongInt; var confirmed: Boolean);
 
 {
-    @abstract(Affiche les parametres du mode Pomodoro et demande de les confirmer)
-    @param focusDuration La duree d'une session de concentration, en minutes
-    @param shortBreakDuration La duree d'une pause courte, en minutes
-    @param longBreakDuration La duree d'une pause longue, en minutes
+    @abstract(Affiche les paramètres du mode Pomodoro et demande de les confirmer)
+    @param focusDuration La durée d'une session de concentration, en minutes
+    @param shortBreakDuration La durée d'une pause courte, en minutes
+    @param longBreakDuration La durée d'une pause longue, en minutes
     @param nbSessionsBeforeLongBreak Le nombre de sessions de concentration avant une pause longue
-    @param confirmed Vrai si l'utilisateur a confirme. Faux s'il a annule
+    @param confirmed Vrai si l'utilisateur a confirmé. Faux s'il a annulé
 }
 procedure displayPomodoroConfiguration(focusDuration, shortBreakDuration, longBreakDuration, nbSessionsBeforeLongBreak: LongInt; var confirmed: Boolean);
 
 {
-    @abstract(Affiche la liste des especes disponibles et demande laquelle faire pousser)
-    @param species La liste des noms d'especes disponibles
-    @param choice Le numero de l'espece choisie dans la liste, ou 0 si l'utilisateur revient en arriere ou si le temps est ecoule
+    @abstract(Affiche la liste des espèces disponibles et demande laquelle faire pousser)
+    @param species La liste des noms d'espèces disponibles
+    @param choice Le numéro de l'espèce choisie dans la liste, ou 0 si l'utilisateur revient en arrière ou si le temps est écoulé
     @param deadline La fin de la pause, en ms, ou 0 s'il n'y a pas de limite de temps
-    @param timedOut Vrai si la saisie s'est arretee parce que le temps est ecoule.
+    @param timedOut Vrai si la saisie s'est arrêtée parce que le temps est écoulé.
 }
 procedure displayTreeList(species: TStringArray; var choice: LongInt; deadline: Int64; var timedOut: Boolean);
 
 {
-    @abstract(Affiche le choix a faire apres avoir selectionne une espece)
-    @param speciesName Le nom de l'espece choisie, affiche dans le titre
+    @abstract(Affiche le choix à faire après avoir sélectionné une espèce)
+    @param speciesName Le nom de l'espèce choisie, affiché dans le titre
     @param action Le choix de l'utilisateur
     @param deadline La fin de la pause, en ms, ou 0 s'il n'y a pas de limite de temps
-    @param timedOut Vrai si le temps est ecoule avant qu'une touche valide soit pressee
+    @param timedOut Vrai si le temps est écoulé avant qu'une touche valide soit pressée
 }
 procedure displayTreeChoice(speciesName: String; var action: TTreeChoice; deadline: Int64; var timedOut: Boolean);
 
 {
-    @abstract(Dessine l'arbre dans sa zone dediee)
-    L'arbre est dessine caractere par caractere, chacun avec sa couleur. La couleur par defaut est retablie ensuite.
-    @param tree L'arbre a dessiner
-    @param treePhase Le numero de la phase de croissance a dessiner
+    @abstract(Dessine l'arbre dans sa zone dédiée)
+    L'arbre est dessiné caractère par caractère, chacun avec sa couleur. La couleur par défaut est rétablie ensuite.
+    @param tree L'arbre à dessiner
+    @param treePhase Le numéro de la phase de croissance à dessiner
 }
 procedure renderTreeArea(tree: TTree; treePhase: LongInt);
 
 {
-    @abstract(Dessine l'horloge dans sa zone dediee)
-    Le temps est affiche en grands chiffres sous la forme mm:ss. Seule la zone de l'horloge est modifiee.
-    @param time Le temps a afficher, en secondes
+    @abstract(Dessine l'horloge dans sa zone dédiée)
+    Le temps est affiché en grands chiffres sous la forme mm:ss. Seule la zone de l'horloge est modifiée.
+    @param time Le temps à afficher, en secondes
 }
 procedure renderClockArea(time: LongInt);
 
 {
-    @abstract(Dessine la liste des touches disponibles dans sa zone dediee)
+    @abstract(Dessine la liste des touches disponibles dans sa zone dédiée)
     @param sessionPhase La phase de la session en cours
 }
 procedure renderInstructionsArea(sessionPhase: TPhaseSession);
 
 {
-    @abstract(Lit une action de l'utilisateur sur l'ecran de session, sans attendre)
+    @abstract(Lit une action de l'utilisateur sur l'écran de session, sans attendre)
     @param sessionPhase La phase de la session en cours
-    @param action L'action demandee
+    @param action L'action demandée
 }
 procedure pollSessionInput(sessionPhase: TPhaseSession; var action: TSessionAction);
 
 {
-    @abstract(Affiche le resume a la fin d'un cycle et attend une touche)
+    @abstract(Affiche le résumé à la fin d'un cycle et attend une touche)
     @param cycle Le cycle qui vient de se terminer
 }
 procedure displayCycleEnd(cycle: TCycle);
@@ -211,66 +211,66 @@ procedure displayCycleEnd(cycle: TCycle);
 procedure displayQuitConfirmation();
 
 {
-    @abstract(Lit la reponse a la confirmation pour quitter la session, sans attendre)
-    @param answer La reponse
+    @abstract(Lit la réponse à la confirmation pour quitter la session, sans attendre)
+    @param answer La réponse
 }
 procedure pollQuitConfirmation(var answer: TQuitAnswer);
 
 {
-    @abstract(Affiche l'ecran de deconnexion et attend une touche)
+    @abstract(Affiche l'écran de déconnexion et attend une touche)
 }
 procedure displayLogout();
 
 {
-    @abstract(Affiche l'ecran du fin du programme et attend une touche)
+    @abstract(Affiche l'écran de fin du programme et attend une touche)
 }
 procedure displayQuit();
 
 {
-    @abstract(Dessine le cadre autour de tour l'ecran)
+    @abstract(Dessine le cadre autour de tout l'écran)
 }
 procedure renderOuterBorder();
 
 {
-    @abstract(Dessine les lignes de separation de l'ecran des session)
+    @abstract(Dessine les lignes de séparation de l'écran de session)
 }
 procedure renderInnerBorder();
 
 {
-    @abstract(Prepare un nouvel ecran : efface tout, puis dessine le logo, le cadre, et un titre)
-    @param heading Le titre a afficher
+    @abstract(Prépare un nouvel écran : efface tout, puis dessine le logo, le cadre, et un titre)
+    @param heading Le titre à afficher
 }
 procedure renderScreenHeader(heading: String);
 
 {
-    @abstract(Prepare le terminal au demarrage du programme)
+    @abstract(Prépare le terminal au démarrage du programme)
 }
 procedure initialiseScreen();
 
 {
-    @abstract(Affiche les informations de la session dans sa zone dediee)
+    @abstract(Affiche les informations de la session dans sa zone dédiée)
     @param phase La phase de la session en cours
-    @param session Le numero de la session de concentration en cours
-    @param speciesName Le nom de l'espece de l'arbre
+    @param session Le numéro de la session de concentration en cours
+    @param speciesName Le nom de l'espèce de l'arbre
     @param isPaused Vrai si le minuteur est en pause. Faux sinon
 }
 procedure renderStatsArea(phase: TPhaseSession; session: LongInt; speciesName: String; isPaused: Boolean);
 
 const
-    BORDER_CHAR = '*'; //< Caractere avec lequel le cadre est trace
-    BORDER_TREE_VERTICAL = 80; //< Colonne de la ligne qui separe l'arbre (a gauche) du panneau a droite 
-    BORDER_CLOCK_HORIZONTAL = 13; //< Ligne qui separe l'horloge des informations de la session
-    BORDER_STATS_HORIZONTAL = 20; //< Ligne qui separe les informations de la session des instructions 
+    BORDER_CHAR = '*'; //< Caractère avec lequel le cadre est tracé
+    BORDER_TREE_VERTICAL = 80; //< Colonne de la ligne qui sépare l'arbre (à gauche) du panneau à droite 
+    BORDER_CLOCK_HORIZONTAL = 13; //< Ligne qui sépare l'horloge des informations de la session
+    BORDER_STATS_HORIZONTAL = 20; //< Ligne qui sépare les informations de la session des instructions 
     LOGO_WIDTH  = 77;
     LOGO_HEIGHT = 9;
-    LOGO_X      = (BORDER_WIDTH - LOGO_WIDTH) div 2; //< Colonne du coin superieur gauche du logo 
-    LOGO_Y = 5; //< Ligne du coin superieur gauche du logo 
-    HEADING_ROW = 16; //< Ligne du titre centre, sous le logo
-    CONTENT_ROW = 18; //< Premiere ligne du contenu d'un ecran, sous le titre 
+    LOGO_X      = (BORDER_WIDTH - LOGO_WIDTH) div 2; //< Colonne du coin supérieur gauche du logo 
+    LOGO_Y = 5; //< Ligne du coin supérieur gauche du logo 
+    HEADING_ROW = 16; //< Ligne du titre centré, sous le logo
+    CONTENT_ROW = 18; //< Première ligne du contenu d'un écran, sous le titre 
     MENU_X = 40; //< Colonne de gauche des menus et des choix 
     LIST_X = 30; //< Colonne de gauche des listes, de la connexion et du profil 
     FORM_X = 15; //< Colonne de gauche du formulaire d'inscription 
-    DEFAULT_COLOR = crt.White; //< Couleur defaut du programme 
+    DEFAULT_COLOR = crt.White; //< Couleur par défaut du programme 
 
 implementation
 

@@ -1,10 +1,10 @@
 { 
-Cette unite gere tout ce qui est relatif aux minuteurs : la creation, la mise en pause, la reprise et l'avancement.
+Cette unité gère tout ce qui est relatif aux minuteurs : la création, la mise en pause, la reprise et l'avancement.
 }
 unit TimerManager;
 
 interface 
-    { Un minuteur contenant le temps ecoule, la duree totale et un booleen indiquant si le minuteur est en pause. }
+    { Un minuteur contenant le temps écoulé, la durée totale et un booléen indiquant si le minuteur est en pause. }
     type 
         TTimer = record 
             elapsedTime, duration: LongInt;
@@ -12,72 +12,72 @@ interface
         end;
 
     {   
-        @abstract(Cree un minuteur avec une duree donnee)
-        Prend en entree la duree @code(duration) puis initialise un minuteur dans @code(TTimer).
-        @param(duration La duree du minuteur.)
-        @returns(Un minuteur dans @code(TTimer) initialise.)
+        @abstract(Crée un minuteur avec une durée donnée)
+        Prend en entrée la durée @code(duration) puis initialise un minuteur dans @code(TTimer).
+        @param(duration La durée du minuteur.)
+        @returns(Un minuteur dans @code(TTimer) initialisé.)
     }
     function initialiseTimer(duration: LongInt): TTimer;
     
     {   
-        @abstract(Retourne le temps ecoule du minuteur)
-        Prend en entree un minuteur @code(timer) et retourne le temps ecoule depuis son initialisation.
-        @param(timer Le minuteur duquel on veut recuperer le temps ecoule.)
-        @returns(Le temps ecoule du minuteur.)
+        @abstract(Retourne le temps écoulé du minuteur)
+        Prend en entrée un minuteur @code(timer) et retourne le temps écoulé depuis son initialisation.
+        @param(timer Le minuteur duquel on veut récupérer le temps écoulé.)
+        @returns(Le temps écoulé du minuteur.)
     }
     function getElapsedTime(timer: TTimer): LongInt;
     
     {   
-        @abstract(Retourne la duree totale du minuteur)
-        Prend en entree un minuteur @code(timer) et retourne sa duree totale.
-        @param(timer Le minuteur duquel on veut recuperer la duree totale.)
-        @returns(La duree totale du minuteur.)
+        @abstract(Retourne la durée totale du minuteur)
+        Prend en entrée un minuteur @code(timer) et retourne sa durée totale.
+        @param(timer Le minuteur duquel on veut récupérer la durée totale.)
+        @returns(La durée totale du minuteur.)
     }
     function getDuration(timer: TTimer): LongInt;
     
     {   
         @abstract(Retourne le temps restant du minuteur)
-        Prend en entree un minuteur @code(timer) et retourne le temps restant avant la fin du minuteur.
-        @param(timer Le minuteur duquel on veut recuperer le temps restant.)
+        Prend en entrée un minuteur @code(timer) et retourne le temps restant avant la fin du minuteur.
+        @param(timer Le minuteur duquel on veut récupérer le temps restant.)
         @returns(Le temps restant du minuteur.)
     }
     function getRemainingTime(timer: TTimer): LongInt;
     
     {   
-        @abstract(Verifie si le minuteur est en pause)
-        Prend en entree un minuteur @code(timer) et retourne un booleen indiquant si le minuteur est en pause.
-        @param(timer Le minuteur a verifier.)
-        @returns(Un booleen indiquant si le minuteur est en pause.)
+        @abstract(Vérifie si le minuteur est en pause)
+        Prend en entrée un minuteur @code(timer) et retourne un booléen indiquant si le minuteur est en pause.
+        @param(timer Le minuteur à vérifier.)
+        @returns(Un booléen indiquant si le minuteur est en pause.)
     }
     function isPaused(timer: TTimer): Boolean;
     
     {   
-        @abstract(Verifie si le minuteur est termine)
-        Prend en entree un minuteur @code(timer) et retourne un booleen indiquant si le minuteur est termine.
-        @param(timer Le minuteur a verifier.)
-        @returns(Un booleen indiquant si le minuteur est termine.)
+        @abstract(Vérifie si le minuteur est terminé)
+        Prend en entrée un minuteur @code(timer) et retourne un booléen indiquant si le minuteur est terminé.
+        @param(timer Le minuteur à vérifier.)
+        @returns(Un booléen indiquant si le minuteur est terminé.)
     }
     function isFinished(timer: TTimer): Boolean;
     
     {   
         @abstract(Avance le minuteur d'un certain temps)
-        Prend en entree un minuteur @code(timer) et un temps @code(step) puis avance le minuteur de ce temps. Sans effet si le minuteur est en pause ou termine, ou si le temps d'avancement est negatif. Si le temps d'avancement depasse le temps restant, le minuteur est mis a jour pour etre termine.
-        @param(timer Le minuteur a avancer.)
+        Prend en entrée un minuteur @code(timer) et un temps @code(step) puis avance le minuteur de ce temps. Sans effet si le minuteur est en pause ou terminé, ou si le temps d'avancement est négatif. Si le temps d'avancement dépasse le temps restant, le minuteur est mis à jour pour être terminé.
+        @param(timer Le minuteur à avancer.)
         @param(step Le temps d'avancement du minuteur.)
     }
     procedure tick(var timer: TTimer; step: LongInt);
     
     {   
         @abstract(Met le minuteur en pause)
-        Prend en entree un minuteur @code(timer) et le met en pause. Sans effet si le minuteur est deja en pause ou termine.
-        @param(timer Le minuteur a mettre en pause.)
+        Prend en entrée un minuteur @code(timer) et le met en pause. Sans effet si le minuteur est déjà en pause ou terminé.
+        @param(timer Le minuteur à mettre en pause.)
     }
     procedure pauseTimer(var timer: TTimer);
     
     {   
         @abstract(Reprend le minuteur)
-        Prend en entree un minuteur @code(timer) et le reprend. Sans effet si le minuteur n'est pas en pause.
-        @param(timer Le minuteur a reprendre.)
+        Prend en entrée un minuteur @code(timer) et le reprend. Sans effet si le minuteur n'est pas en pause.
+        @param(timer Le minuteur à reprendre.)
     }
     procedure resumeTimer(var timer: TTimer);
 
