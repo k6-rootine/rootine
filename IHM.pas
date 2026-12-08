@@ -408,7 +408,7 @@ begin
     writeln;
 
     { menu }
-    enterArea(MENU_X, CONTENT_ROW, MENU_X + 40, BORDER_HEIGHT - 2);
+    enterArea((BORDER_WIDTH - length('[1]   Demarrer une session de travail')) div 2 + 1, CONTENT_ROW, BORDER_WIDTH - 2, BORDER_HEIGHT - 2);
 
     writeln('Veuillez choisir une option :');
     writeln;
@@ -444,7 +444,7 @@ end;
 
 procedure displayLogin(var username: String);
 begin 
-    enterArea(LIST_X, CONTENT_ROW, LIST_X + 50, BORDER_HEIGHT - 2);
+    enterArea((BORDER_WIDTH - length('Veuillez entrer votre nom d''utilisateur : ')) div 2 + 1, CONTENT_ROW, BORDER_WIDTH - 2, BORDER_HEIGHT - 2);
 
     { enter username. if doesn't exist, ask again. }
     repeat
@@ -660,7 +660,8 @@ begin
     else
     begin
         { species are listed in columns of ROWS_PER_COLUMN entries, with their tree count }
-        enterArea(LIST_X, CONTENT_ROW, BORDER_WIDTH - 2, BORDER_HEIGHT - 2);
+        { the list is centered according to its number of columns }
+        enterArea((BORDER_WIDTH - ((nbSpecies - 1) div ROWS_PER_COLUMN + 1) * COLUMN_WIDTH) div 2 + 2, CONTENT_ROW, BORDER_WIDTH - 1, BORDER_HEIGHT - 2);
 
         for i := 1 to nbSpecies do
         begin
@@ -719,7 +720,7 @@ begin
 
     renderScreenHeader(heading);
 
-    enterArea(MENU_X, CONTENT_ROW, MENU_X + 40, BORDER_HEIGHT - 2);
+    enterArea((BORDER_WIDTH - length('[2]   Mode Personnalise')) div 2 + 1, CONTENT_ROW, BORDER_WIDTH - 2, BORDER_HEIGHT - 2);
 
     writeln('[1]   Mode Pomodoro');
     writeln;
@@ -765,7 +766,7 @@ begin
         heading := 'Mode personnalise : entrez vos parametres';
         renderScreenHeader(heading);
 
-        enterArea(LIST_X, CONTENT_ROW, BORDER_WIDTH - 2, BORDER_HEIGHT - 2);
+        enterArea((BORDER_WIDTH - length('Sessions avant une pause longue (1-99) : ')) div 2 + 1, CONTENT_ROW, BORDER_WIDTH - 2, BORDER_HEIGHT - 2);
 
         GoToXY(1, 1);
         focusDuration := readInteger(format('Duree de concentration (1-%d minutes) : ', [MAX_MINUTES]), 1, MAX_MINUTES);
@@ -782,7 +783,7 @@ begin
         heading := 'Votre configuration :';
         renderScreenHeader(heading);
 
-        enterArea(LIST_X, CONTENT_ROW, BORDER_WIDTH - 2, BORDER_HEIGHT - 2);
+        enterArea((BORDER_WIDTH - length('Sessions avant une pause longue : 99')) div 2 + 1, CONTENT_ROW, BORDER_WIDTH - 2, BORDER_HEIGHT - 2);
 
         printConfiguration(focusDuration, shortBreakDuration, longBreakDuration, nbSessionsBeforeLongBreak);
         writeln;
@@ -810,7 +811,7 @@ begin
     heading := 'Mode Pomodoro';
     renderScreenHeader(heading);
 
-    enterArea(LIST_X, CONTENT_ROW, BORDER_WIDTH - 2, BORDER_HEIGHT - 2);
+    enterArea((BORDER_WIDTH - length('Sessions avant une pause longue : 99')) div 2 + 1, CONTENT_ROW, BORDER_WIDTH - 2, BORDER_HEIGHT - 2);
 
     printConfiguration(focusDuration, shortBreakDuration, longBreakDuration, nbSessionsBeforeLongBreak);
     writeln;
@@ -897,7 +898,7 @@ begin
 
     renderScreenHeader(heading);
 
-    enterArea(MENU_X, CONTENT_ROW, MENU_X + 40, BORDER_HEIGHT - 2);
+    enterArea((BORDER_WIDTH - length('[0]   Retour / Choisir un autre arbre')) div 2 + 1, CONTENT_ROW, BORDER_WIDTH - 2, BORDER_HEIGHT - 2);
 
     writeln('[1]   Confirmer ce choix');
     writeln;

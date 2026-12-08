@@ -53,7 +53,7 @@ interface
     function getCurrentPhaseDuration(cycle: Tcycle): LongInt;
 
     { @param cycle  Le cycle à consulter.
-    @returns L'état global du cycle (NOT_STARTED, IN_PROGRESS ou FINISHED). }
+    @returns L'état global du cycle (NOT_STARTED, IN_PROGRESS, FINISHED ou ABANDONED). }
     function getState(cycle: Tcycle): TState;
 
     { Démarre le cycle : passe à la session 1, à la phase FOCUS et à l'état IN_PROGRESS.
@@ -71,9 +71,9 @@ interface
     @param cycle Le cycle à terminer (modifié). }
     procedure finishCycle(var cycle: TCycle);
 
-    { Abandonne le cycle : retour à NOT_STARTED, session 0, phase FOCUS.
-    Les paramètres (mode et durées) sont conservés, le cycle peut donc être redémarré.
-    @param cycle Le cycle à réinitialiser (modifié). }
+    { Abandonne le cycle : passe à l'état ABANDONED.
+Le numéro de session est conservé, pour savoir combien de sessions ont été terminées avant l'abandon.
+@param cycle Le cycle à abandonner (modifié). }
     procedure abandonCycle(var cycle: Tcycle);
 
 
@@ -170,10 +170,8 @@ implementation
 
     procedure abandonCycle(var cycle: Tcycle);
     begin
-        {abandon : retour a l'etat initial, les parametres sont conserves }
-        cycle.currentSession := 0;
-        cycle.currentPhase := FOCUS;
-        cycle.state := NOT_STARTED;
+        {abandon : la session en cours est conservee pour compter les sessions terminees }
+        cycle.state := ABANDONED;
     end;
 
     end.
