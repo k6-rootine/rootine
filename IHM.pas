@@ -645,10 +645,12 @@ begin
 
     if nbSpecies = 0 then
     begin
-        enterArea(LIST_X, CONTENT_ROW, BORDER_WIDTH - 2, BORDER_HEIGHT - 2);
+        enterArea(2, CONTENT_ROW, BORDER_WIDTH - 1, BORDER_HEIGHT - 2);
 
-        writeln('Terminez une session de concentration pour faire pousser votre premier arbre.');
-        writeln;
+        GoToXY((BORDER_WIDTH - 2 - length('Terminez une session de concentration pour faire pousser votre premier arbre.')) div 2 + 1, 1);
+        write('Terminez une session de concentration pour faire pousser votre premier arbre.');
+
+        GoToXY((BORDER_WIDTH - 2 - length('Appuyez sur une touche pour revenir...')) div 2 + 1, 3);
         write('Appuyez sur une touche pour revenir...');
 
         leaveArea();
