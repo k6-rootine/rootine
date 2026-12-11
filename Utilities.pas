@@ -249,7 +249,7 @@ function isValidUsername(username: String): Boolean;
 var 
     i: LongInt;
 begin 
-    if (length(username) < 1) or (length(username) > 30) then
+    if (length(username) < 1) or (length(username) > 15) then
     begin
         isValidUsername := False;
         Exit;
